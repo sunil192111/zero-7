@@ -1,42 +1,42 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>ZERO 7 — A New Horizon</title>
+  <title>ZERO 7</title>
   <style>
     :root {
-      --bg: #0a0a0a;
-      --surface: #121212;
-      --surface-2: #191919;
-      --border: #262626;
-      --text: #f5f5f5;
-      --muted: #8a8a8a;
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181d;
+      --border: #27272f;
+      --text: #fafafa;
+      --muted: #9494a0;
       --accent: #ffffff;
-      --accent-text: #0a0a0a;
-      --pos: #4ade80;
-      --neg: #f87171;
-      --warn: #fbbf24;
-      --radius: 12px;
+      --accent-text: #09090b;
+      --pos: #22c55e;
+      --neg: #ef4444;
+      --warn: #eab308;
+      --radius: 14px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     body.light-theme {
-      --bg: #d9d9d9;
-      --surface: #e6e6e6;
-      --surface-2: #efefef;
-      --border: #bfbfbf;
-      --text: #0d0d0d;
-      --muted: #525252;
-      --accent: #0d0d0d;
-      --accent-text: #f5f5f5;
-      --pos: #15803d;
-      --neg: #b91c1c;
-      --warn: #b45309;
+      --bg: #f4f4f6;
+      --surface: #ffffff;
+      --surface-2: #ededf1;
+      --border: #dcdce3;
+      --text: #111114;
+      --muted: #5c5c68;
+      --accent: #111114;
+      --accent-text: #ffffff;
+      --pos: #16a34a;
+      --neg: #dc2626;
+      --warn: #ca8a04;
     }
 
     * {
@@ -50,11 +50,11 @@
       color: var(--text);
       font-family: var(--font);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 86px;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Login Overlay */
+    /* Login Screen */
     #login-screen {
       position: fixed;
       inset: 0;
@@ -72,76 +72,58 @@
 
     .login-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 370px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
-    .login-brand {
+    .brand-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
     }
 
-    .z7-logo {
-      width: 42px;
-      height: 42px;
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       border: 1.5px solid var(--text);
-      border-radius: 10px;
       display: grid;
       place-items: center;
       font-family: var(--mono);
       font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.5px;
+      font-size: 15px;
       flex-shrink: 0;
     }
 
-    .login-title {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .login-sub {
-      font-size: 11px;
-      color: var(--muted);
-      font-family: var(--mono);
-      margin-top: 2px;
-    }
-
-    .login-label {
+    .field-label {
       display: block;
       font-size: 11px;
       font-family: var(--mono);
       color: var(--muted);
-      margin-bottom: 6px;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
     }
 
-    .input, select, textarea {
+    .input, select {
       width: 100%;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 11px;
+      padding: 11px 12px;
       font-size: 14px;
       font-family: var(--font);
       outline: none;
+      transition: border-color 0.15s ease;
     }
 
-    .input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .login-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
+    .input:focus, select:focus {
+      border-color: var(--text);
     }
 
     .btn {
@@ -157,6 +139,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
@@ -164,18 +151,28 @@
       color: var(--accent-text);
       border-color: var(--accent);
       width: 100%;
-      padding: 11px 14px;
-      font-size: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 11px;
     }
 
-    .login-msg {
-      margin-top: 10px;
+    .btn-danger {
+      background: transparent;
+      color: var(--neg);
+      border-color: transparent;
+      padding: 6px 8px;
       font-size: 12px;
+    }
+
+    .feedback {
+      font-size: 12px;
+      margin-top: 10px;
       min-height: 16px;
       color: var(--neg);
     }
 
-    .login-msg.ok {
+    .feedback.ok {
       color: var(--pos);
     }
 
@@ -183,9 +180,9 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(10px);
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
@@ -195,21 +192,14 @@
       flex-wrap: wrap;
     }
 
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .top-actions {
       display: flex;
-      align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    /* Tabs */
-    .tabs {
+    /* Pill Tabs */
+    .pill-bar {
       display: flex;
       gap: 8px;
       padding: 12px 16px 4px;
@@ -217,11 +207,11 @@
       scrollbar-width: none;
     }
 
-    .tabs::-webkit-scrollbar {
+    .pill-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .tab-btn {
+    .pill {
       background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
@@ -233,75 +223,101 @@
       cursor: pointer;
     }
 
-    .tab-btn.active {
+    .pill.active {
       background: var(--accent);
       color: var(--accent-text);
       border-color: var(--accent);
     }
 
-    /* Main Container */
-    .container {
-      padding: 12px 16px;
-      max-width: 900px;
+    /* Layout */
+    .wrap {
+      max-width: 880px;
       margin: 0 auto;
+      padding: 12px 16px;
     }
 
-    .view {
+    .page {
       display: none;
     }
 
-    .view.active {
+    .page.active {
       display: block;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 16px;
       margin-bottom: 12px;
     }
 
-    .card-label {
+    .card-title {
       font-size: 11px;
       font-family: var(--mono);
       color: var(--muted);
       text-transform: uppercase;
-      margin-bottom: 6px;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
     }
 
-    .stat-val {
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-val {
       font-size: 22px;
       font-weight: 700;
       font-family: var(--mono);
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .pos { color: var(--pos); }
     .neg { color: var(--neg); }
     .warn { color: var(--warn); }
 
-    .muted {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 4px;
+    .stack {
+      display: grid;
+      gap: 10px;
     }
 
-    .progress-track {
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .bar-bg {
       width: 100%;
-      height: 8px;
+      height: 7px;
       background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
@@ -309,30 +325,11 @@
       border: 1px solid var(--border);
     }
 
-    .progress-fill {
+    .bar-fill {
       height: 100%;
       background: var(--pos);
       width: 0%;
       transition: width 0.25s ease;
-    }
-
-    .row-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .row-item:last-child {
-      border-bottom: none;
-    }
-
-    .form-stack {
-      display: grid;
-      gap: 10px;
-      margin-top: 8px;
     }
 
     /* Bottom Nav */
@@ -345,366 +342,357 @@
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px;
-      z-index: 40;
+      padding: 7px 4px;
+      z-index: 30;
     }
 
-    .nav-item {
+    .b-nav {
       background: none;
       border: none;
       color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
       font-size: 10px;
-      font-weight: 600;
-      padding: 4px 2px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 5px 2px;
       cursor: pointer;
     }
 
-    .nav-item.active {
+    .b-nav.active {
       color: var(--text);
     }
   </style>
 </head>
 <body>
-  <!-- Login / Lock Screen -->
+  <!-- Login Screen -->
   <div id="login-screen">
     <div class="login-card">
-      <div class="login-brand">
-        <div class="z7-logo">Z7</div>
+      <div class="brand-row" style="margin-bottom:18px;">
+        <div class="logo-mark">Z7</div>
         <div>
-          <div class="login-title">ZERO 7 LOGIN</div>
-          <div class="login-sub">LOCAL DASHBOARD ACCESS</div>
+          <div style="font-size:17px;font-weight:800;">ZERO 7</div>
+          <div class="sub" style="margin-top:1px;font-family:var(--mono);font-size:11px;">WORKSPACE ACCESS</div>
         </div>
       </div>
 
-      <div id="setup-pin-box" style="display:none;">
-        <label class="login-label" for="new-pin-input">Set 4-Digit PIN (First Time)</label>
-        <input id="new-pin-input" class="input" type="password" maxlength="8" placeholder="e.g. 0707" />
-        <div class="login-actions">
-          <button class="btn btn-primary" onclick="saveInitialPin()">Save PIN & Enter</button>
+      <div id="setup-view" style="display:none;">
+        <label class="field-label" for="setup-pin">Create Passcode (Min 4 Digits)</label>
+        <input id="setup-pin" class="input" type="password" maxlength="8" placeholder="Enter new PIN" />
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="createPin()">Create & Open</button>
         </div>
       </div>
 
-      <div id="enter-pin-box">
-        <label class="login-label" for="pin-input">Enter PIN</label>
-        <input id="pin-input" class="input" type="password" maxlength="8" placeholder="Enter your PIN" onkeydown="if(event.key==='Enter') unlockDashboard()" />
-        <div class="login-actions">
-          <button class="btn btn-primary" onclick="unlockDashboard()">Unlock Dashboard</button>
-        </div>
-        <div class="login-actions">
-          <button class="btn" style="flex:1" onclick="resetPinPrompt()">Reset PIN</button>
+      <div id="unlock-view">
+        <label class="field-label" for="unlock-pin">Passcode</label>
+        <input id="unlock-pin" class="input" type="password" maxlength="8" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') unlockPin()" />
+        <div class="stack" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="unlockPin()">Sign In</button>
+          <button class="btn" onclick="resetPin()">Reset Passcode</button>
         </div>
       </div>
 
-      <div id="login-msg" class="login-msg"></div>
+      <div id="login-feedback" class="feedback"></div>
     </div>
   </div>
 
   <!-- Top Bar -->
   <header class="topbar">
-    <div class="brand-wrap">
-      <div class="z7-logo">Z7</div>
+    <div class="brand-row">
+      <div class="logo-mark">Z7</div>
       <div>
-        <div style="font-weight:800;font-size:15px;letter-spacing:0.5px;">ZERO 7</div>
-        <div class="muted" style="margin-top:0;font-family:var(--mono);font-size:10px;">A NEW HORIZON · OFFLINE OS</div>
+        <div style="font-size:15px;font-weight:800;">ZERO 7</div>
+        <div id="top-user-sub" class="sub" style="margin-top:0;font-family:var(--mono);font-size:10px;">PERSONAL WORKSPACE</div>
       </div>
     </div>
     <div class="top-actions">
-      <button class="btn" onclick="lockDashboard()">Lock</button>
-      <button class="btn" onclick="toggleTheme()">Light</button>
-      <button class="btn" onclick="exportData()">Backup</button>
-      <button class="btn" onclick="document.getElementById('import-file').click()">Restore</button>
-      <input id="import-file" type="file" accept=".json" style="display:none" onchange="importData(event)" />
+      <button class="btn" onclick="lockApp()">Lock</button>
+      <button class="btn" onclick="toggleTheme()">Theme</button>
+      <button class="btn" onclick="exportBackup()">Backup</button>
+      <button class="btn" onclick="document.getElementById('restore-input').click()">Restore</button>
+      <input id="restore-input" type="file" accept=".json" style="display:none" onchange="restoreBackup(event)" />
     </div>
   </header>
 
-  <!-- Top Tabs -->
-  <nav class="tabs">
-    <button class="tab-btn active" data-view="overview" onclick="switchView('overview')">Overview</button>
-    <button class="tab-btn" data-view="shop" onclick="switchView('shop')">Shop & Hisab</button>
-    <button class="tab-btn" data-view="goals" onclick="switchView('goals')">Goals</button>
-    <button class="tab-btn" data-view="timetable" onclick="switchView('timetable')">Timetable</button>
-    <button class="tab-btn" data-view="profile" onclick="switchView('profile')">Profile View</button>
-  </nav>
+  <!-- Top Pills -->
+  <div class="pill-bar">
+    <button class="pill active" data-tab="dashboard" onclick="openTab('dashboard')">Dashboard</button>
+    <button class="pill" data-tab="hisab" onclick="openTab('hisab')">Hisab</button>
+    <button class="pill" data-tab="goals" onclick="openTab('goals')">Goals</button>
+    <button class="pill" data-tab="routine" onclick="openTab('routine')">Routine</button>
+    <button class="pill" data-tab="profile" onclick="openTab('profile')">Profile</button>
+  </div>
 
-  <main class="container">
-    <!-- OVERVIEW -->
-    <section id="view-overview" class="view active">
+  <main class="wrap">
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard" class="page active">
       <div class="card">
-        <div class="card-label">Live Clock & Directive</div>
-        <div id="live-clock" class="stat-val">00:00:00</div>
-        <div id="live-date" class="muted"></div>
-        <div id="directive-text" style="margin-top:10px;font-size:14px;font-weight:600;"></div>
+        <div class="card-title">Live Clock</div>
+        <div id="clock-time" class="metric-val">00:00:00</div>
+        <div id="clock-date" class="sub"></div>
+        <div id="dash-focus" class="sub" style="margin-top:8px;color:var(--text);font-weight:500;"></div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-label">Net Shop Profit</div>
-          <div id="ov-profit" class="stat-val pos">Rs. 0</div>
-          <div id="ov-sales-sub" class="muted">Sales: Rs. 0</div>
+      <div class="metrics">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-title">Net Balance</div>
+          <div id="dash-net" class="metric-val">Rs. 0</div>
+          <div id="dash-cashflow" class="sub">In: Rs. 0 · Out: Rs. 0</div>
         </div>
-        <div class="card">
-          <div class="card-label">Active Goals</div>
-          <div id="ov-goals" class="stat-val warn">0%</div>
-          <div id="ov-goals-sub" class="muted">0 active goals</div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-title">Goals Progress</div>
+          <div id="dash-goals" class="metric-val warn">0%</div>
+          <div id="dash-goals-count" class="sub">0 goals added</div>
         </div>
-        <div class="card">
-          <div class="card-label">Timetable Done</div>
-          <div id="ov-tt" class="stat-val">0/0</div>
-          <div class="muted">Daily routine tasks</div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-title">Routine Completed</div>
+          <div id="dash-routine" class="metric-val">0 / 0</div>
+          <div class="sub">Daily tasks</div>
         </div>
-        <div class="card">
-          <div class="card-label">Habit Score</div>
-          <div id="ov-habits" class="stat-val">0/0</div>
-          <div class="muted">Completed today</div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-title">Active Streak</div>
+          <div id="dash-streak" class="metric-val">0%</div>
+          <div class="sub">Completion rate</div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-label">Quick Shop Entry</div>
-        <div class="form-stack">
-          <select id="q-type">
-            <option value="sale">+ Sale (Income)</option>
-            <option value="expense">- Expense</option>
+      <div class="card" style="margin-top:12px;">
+        <div class="card-title">Quick Hisab Entry</div>
+        <div class="stack">
+          <select id="q-kind">
+            <option value="income">Income (+)</option>
+            <option value="expense">Expense (-)</option>
           </select>
-          <input id="q-amount" class="input" type="number" placeholder="Amount (Rs.)" />
-          <input id="q-note" class="input" type="text" placeholder="Item / Description (e.g. Juice, FitBite)" />
-          <button class="btn btn-primary" onclick="addQuickEntry()">Save Entry</button>
+          <input id="q-amt" class="input" type="number" min="0" step="any" placeholder="Amount" />
+          <input id="q-desc" class="input" type="text" placeholder="Description" />
+          <button class="btn btn-primary" onclick="addEntry('quick')">Add Entry</button>
         </div>
       </div>
     </section>
 
-    <!-- SHOP & HISAB -->
-    <section id="view-shop" class="view">
+    <!-- HISAB -->
+    <section id="tab-hisab" class="page">
       <div class="card">
-        <div class="card-label">Add Shop Entry</div>
-        <div class="form-stack">
-          <select id="s-type">
-            <option value="sale">Sale (Income)</option>
-            <option value="expense">Expense</option>
+        <div class="card-title">New Transaction</div>
+        <div class="stack">
+          <select id="h-kind">
+            <option value="income">Income (+)</option>
+            <option value="expense">Expense (-)</option>
           </select>
-          <input id="s-amount" class="input" type="number" placeholder="Amount (Rs.)" />
-          <input id="s-note" class="input" type="text" placeholder="Note / Item" />
-          <button class="btn btn-primary" onclick="addShopEntry()">Add to Ledger</button>
+          <input id="h-amt" class="input" type="number" min="0" step="any" placeholder="Amount" />
+          <input id="h-desc" class="input" type="text" placeholder="Description" />
+          <button class="btn btn-primary" onclick="addEntry('hisab')">Save Transaction</button>
         </div>
       </div>
+
       <div class="card">
-        <div class="card-label">Recent Ledger</div>
-        <div id="ledger-list"></div>
+        <div class="card-title">Transactions</div>
+        <div id="hisab-list"></div>
       </div>
     </section>
 
     <!-- GOALS -->
-    <section id="view-goals" class="view">
+    <section id="tab-goals" class="page">
       <div class="card">
-        <div class="card-label">Add Goal</div>
-        <div class="form-stack">
-          <input id="g-title" class="input" type="text" placeholder="Goal title (e.g. Run 10K under 55m)" />
-          <input id="g-pct" class="input" type="number" min="0" max="100" placeholder="Progress % (0-100)" />
-          <button class="btn btn-primary" onclick="addGoal()">Save Goal</button>
+        <div class="card-title">Create Goal</div>
+        <div class="stack">
+          <input id="g-name" class="input" type="text" placeholder="Goal title" />
+          <input id="g-progress" class="input" type="number" min="0" max="100" placeholder="Initial progress % (0 - 100)" />
+          <button class="btn btn-primary" onclick="addGoal()">Add Goal</button>
         </div>
       </div>
+
       <div class="card">
-        <div class="card-label">Goals Progress</div>
+        <div class="card-title">Your Goals</div>
         <div id="goals-list"></div>
       </div>
     </section>
 
-    <!-- TIMETABLE -->
-    <section id="view-timetable" class="view">
+    <!-- ROUTINE -->
+    <section id="tab-routine" class="page">
       <div class="card">
-        <div class="card-label">Add Routine Task</div>
-        <div class="form-stack">
-          <input id="t-time" class="input" type="text" placeholder="Time (e.g. 05:30)" />
-          <input id="t-title" class="input" type="text" placeholder="Task name" />
-          <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+        <div class="card-title">Add Task</div>
+        <div class="stack">
+          <input id="r-time" class="input" type="text" placeholder="Time (optional, e.g. 06:00)" />
+          <input id="r-title" class="input" type="text" placeholder="Task title" />
+          <button class="btn btn-primary" onclick="addRoutine()">Add to Routine</button>
         </div>
       </div>
+
       <div class="card">
-        <div class="card-label">Today's Schedule</div>
-        <div id="tasks-list"></div>
+        <div class="card-title">Routine List</div>
+        <div id="routine-list"></div>
       </div>
     </section>
 
-    <!-- PROFILE VIEW -->
-    <section id="view-profile" class="view">
+    <!-- PROFILE -->
+    <section id="tab-profile" class="page">
       <div class="card">
-        <div class="card-label">Operator Profile</div>
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-          <div class="z7-logo" style="width:52px;height:52px;font-size:18px;">Z7</div>
+        <div class="card-title">Profile Settings</div>
+        <div class="brand-row" style="margin-bottom:14px;">
+          <div class="logo-mark" style="width:48px;height:48px;font-size:17px;">Z7</div>
           <div>
-            <div id="p-display-name" style="font-size:18px;font-weight:700;">Sunil Bisht</div>
-            <div id="p-display-role" class="muted" style="margin-top:2px;">ZERO 7 · Dhangadhi</div>
+            <div id="prof-name-view" style="font-size:17px;font-weight:700;">Unnamed Operator</div>
+            <div id="prof-tag-view" class="sub" style="margin-top:2px;">Set your title or workspace name</div>
           </div>
         </div>
 
-        <div class="form-stack">
-          <label class="login-label" for="p-name">Name</label>
-          <input id="p-name" class="input" type="text" placeholder="Your name" />
-
-          <label class="login-label" for="p-role">Role / Location</label>
-          <input id="p-role" class="input" type="text" placeholder="e.g. Founder · Dhangadhi" />
-
-          <label class="login-label" for="p-directive">Main Directive</label>
-          <input id="p-directive" class="input" type="text" placeholder="Your daily focus" />
-
-          <button class="btn btn-primary" onclick="saveProfile()">Update Profile</button>
+        <div class="stack">
+          <div>
+            <label class="field-label" for="prof-name-input">Name</label>
+            <input id="prof-name-input" class="input" type="text" placeholder="Enter your name" />
+          </div>
+          <div>
+            <label class="field-label" for="prof-tag-input">Workspace / Subtitle</label>
+            <input id="prof-tag-input" class="input" type="text" placeholder="e.g. Zero 7 · Personal" />
+          </div>
+          <div>
+            <label class="field-label" for="prof-focus-input">Current Focus</label>
+            <input id="prof-focus-input" class="input" type="text" placeholder="Your main focus right now" />
+          </div>
+          <button class="btn btn-primary" onclick="saveProfileInfo()">Save Profile</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-label">Overall Progress Summary</div>
+        <div class="card-title">Progress Overview</div>
 
-        <div style="margin-top:10px;">
-          <div class="row-item" style="padding:4px 0;border:none;">
-            <span style="font-size:13px;">Goals Completion</span>
-            <span id="prog-goals-txt" style="font-family:var(--mono);font-size:13px;">0%</span>
+        <div style="margin-top:8px;">
+          <div class="list-row" style="padding:4px 0;border:none;">
+            <span style="font-size:13px;">Goals Average</span>
+            <span id="p-goal-pct" style="font-family:var(--mono);font-size:13px;">0%</span>
           </div>
-          <div class="progress-track"><div id="prog-goals-bar" class="progress-fill"></div></div>
+          <div class="bar-bg"><div id="p-goal-bar" class="bar-fill"></div></div>
         </div>
 
         <div style="margin-top:14px;">
-          <div class="row-item" style="padding:4px 0;border:none;">
-            <span style="font-size:13px;">Daily Timetable Completion</span>
-            <span id="prog-tt-txt" style="font-family:var(--mono);font-size:13px;">0%</span>
+          <div class="list-row" style="padding:4px 0;border:none;">
+            <span style="font-size:13px;">Routine Completion</span>
+            <span id="p-rout-pct" style="font-family:var(--mono);font-size:13px;">0%</span>
           </div>
-          <div class="progress-track"><div id="prog-tt-bar" class="progress-fill"></div></div>
+          <div class="bar-bg"><div id="p-rout-bar" class="bar-fill"></div></div>
         </div>
 
-        <div class="row-item" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
-          <span style="font-size:13px;">Net Profit</span>
-          <span id="prog-profit-txt" class="pos" style="font-family:var(--mono);font-weight:700;">Rs. 0</span>
+        <div class="list-row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+          <span style="font-size:13px;">Net Balance</span>
+          <span id="p-net-val" style="font-family:var(--mono);font-weight:700;">Rs. 0</span>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Bar -->
   <nav class="bottom-nav">
-    <button class="nav-item active" data-view="overview" onclick="switchView('overview')">HOME</button>
-    <button class="nav-item" data-view="shop" onclick="switchView('shop')">SHOP</button>
-    <button class="nav-item" data-view="goals" onclick="switchView('goals')">GOALS</button>
-    <button class="nav-item" data-view="timetable" onclick="switchView('timetable')">ROUTINE</button>
-    <button class="nav-item" data-view="profile" onclick="switchView('profile')">PROFILE</button>
+    <button class="b-nav active" data-tab="dashboard" onclick="openTab('dashboard')">HOME</button>
+    <button class="b-nav" data-tab="hisab" onclick="openTab('hisab')">HISAB</button>
+    <button class="b-nav" data-tab="goals" onclick="openTab('goals')">GOALS</button>
+    <button class="b-nav" data-tab="routine" onclick="openTab('routine')">ROUTINE</button>
+    <button class="b-nav" data-tab="profile" onclick="openTab('profile')">PROFILE</button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "zero7_os_v1";
-    const PIN_KEY = "zero7_pin_v1";
+    const DATA_KEY = "zero7_clean_data_v1";
+    const PASS_KEY = "zero7_clean_pass_v1";
 
-    const defaultData = {
+    const emptyState = {
       profile: {
-        name: "Sunil Bisht",
-        role: "ZERO 7 · Dhangadhi",
-        directive: "Build Zero 7 daily discipline & track every rupee."
+        name: "",
+        tag: "",
+        focus: ""
       },
-      ledger: [
-        { id: 1, type: "sale", amount: 850, note: "Morning Juice & FitBite" },
-        { id: 2, type: "expense", amount: 300, note: "Ingredients restock" }
-      ],
-      goals: [
-        { id: 1, title: "Dharan 10K Prep & Consistency", pct: 60 },
-        { id: 2, title: "ZERO 7 Daily Sales Streak", pct: 46 }
-      ],
-      tasks: [
-        { id: 1, time: "05:30", title: "Morning Road Run & Bodyweight Workout", done: true },
-        { id: 2, time: "08:30", title: "Zero 7 Shop Prep & Stock Check", done: false },
-        { id: 3, time: "14:00", title: "Open School Study", done: false },
-        { id: 4, time: "20:30", title: "Daily Hisab Closing & Next Day Plan", done: false }
-      ]
+      entries: [],
+      goals: [],
+      routine: []
     };
 
-    let state = loadState();
+    let appData = loadData();
 
-    function loadState() {
+    function loadData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultData);
+        const raw = localStorage.getItem(DATA_KEY);
+        if (!raw) return structuredClone(emptyState);
         const parsed = JSON.parse(raw);
         return {
-          profile: { ...defaultData.profile, ...(parsed.profile || {}) },
-          ledger: Array.isArray(parsed.ledger) ? parsed.ledger : defaultData.ledger,
-          goals: Array.isArray(parsed.goals) ? parsed.goals : defaultData.goals,
-          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : defaultData.tasks
+          profile: { ...emptyState.profile, ...(parsed.profile || {}) },
+          entries: Array.isArray(parsed.entries) ? parsed.entries : [],
+          goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+          routine: Array.isArray(parsed.routine) ? parsed.routine : []
         };
       } catch {
-        return structuredClone(defaultData);
+        return structuredClone(emptyState);
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
+    function persist() {
+      localStorage.setItem(DATA_KEY, JSON.stringify(appData));
+      render();
     }
 
-    /* Login / PIN */
-    function initLogin() {
-      const savedPin = localStorage.getItem(PIN_KEY);
-      const setupBox = document.getElementById("setup-pin-box");
-      const enterBox = document.getElementById("enter-pin-box");
-      const loginScreen = document.getElementById("login-screen");
+    /* Auth */
+    function checkAuth() {
+      const saved = localStorage.getItem(PASS_KEY);
+      const setupView = document.getElementById("setup-view");
+      const unlockView = document.getElementById("unlock-view");
+      const screen = document.getElementById("login-screen");
+      document.getElementById("login-feedback").textContent = "";
 
-      if (!savedPin) {
-        setupBox.style.display = "block";
-        enterBox.style.display = "none";
-        loginScreen.classList.remove("hidden");
+      if (!saved) {
+        setupView.style.display = "block";
+        unlockView.style.display = "none";
       } else {
-        setupBox.style.display = "none";
-        enterBox.style.display = "block";
-        loginScreen.classList.remove("hidden");
+        setupView.style.display = "none";
+        unlockView.style.display = "block";
       }
+      screen.classList.remove("hidden");
     }
 
-    function saveInitialPin() {
-      const val = document.getElementById("new-pin-input").value.trim();
-      const msg = document.getElementById("login-msg");
-      if (val.length < 4) {
-        msg.textContent = "Kam se kam 4 digits ka PIN daalein.";
+    function createPin() {
+      const pin = document.getElementById("setup-pin").value.trim();
+      const fb = document.getElementById("login-feedback");
+      if (pin.length < 4) {
+        fb.className = "feedback";
+        fb.textContent = "Enter at least 4 digits.";
         return;
       }
-      localStorage.setItem(PIN_KEY, val);
-      msg.className = "login-msg ok";
-      msg.textContent = "PIN set ho gaya!";
-      setTimeout(() => document.getElementById("login-screen").classList.add("hidden"), 250);
+      localStorage.setItem(PASS_KEY, pin);
+      document.getElementById("setup-pin").value = "";
+      fb.className = "feedback ok";
+      fb.textContent = "Passcode saved.";
+      setTimeout(() => document.getElementById("login-screen").classList.add("hidden"), 200);
     }
 
-    function unlockDashboard() {
-      const entered = document.getElementById("pin-input").value.trim();
-      const saved = localStorage.getItem(PIN_KEY);
-      const msg = document.getElementById("login-msg");
-      if (entered === saved) {
-        msg.textContent = "";
-        document.getElementById("pin-input").value = "";
+    function unlockPin() {
+      const pin = document.getElementById("unlock-pin").value.trim();
+      const saved = localStorage.getItem(PASS_KEY);
+      const fb = document.getElementById("login-feedback");
+      if (pin === saved) {
+        document.getElementById("unlock-pin").value = "";
+        fb.textContent = "";
         document.getElementById("login-screen").classList.add("hidden");
       } else {
-        msg.className = "login-msg";
-        msg.textContent = "Galat PIN. Dobara try karein.";
+        fb.className = "feedback";
+        fb.textContent = "Incorrect passcode.";
       }
     }
 
-    function resetPinPrompt() {
-      localStorage.removeItem(PIN_KEY);
-      document.getElementById("login-msg").textContent = "";
-      initLogin();
+    function resetPin() {
+      localStorage.removeItem(PASS_KEY);
+      checkAuth();
     }
 
-    function lockDashboard() {
-      initLogin();
+    function lockApp() {
+      checkAuth();
     }
 
     /* Navigation & Theme */
-    function switchView(viewName) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + viewName).classList.add("active");
+    function openTab(tabName) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
 
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.view === viewName);
+      document.querySelectorAll(".pill").forEach(el => {
+        el.classList.toggle("active", el.dataset.tab === tabName);
       });
-      document.querySelectorAll(".nav-item").forEach(n => {
-        n.classList.toggle("active", n.dataset.view === viewName);
+      document.querySelectorAll(".b-nav").forEach(el => {
+        el.classList.toggle("active", el.dataset.tab === tabName);
       });
     }
 
@@ -712,191 +700,241 @@
       document.body.classList.toggle("light-theme");
     }
 
-    /* Actions */
-    function addQuickEntry() {
-      const type = document.getElementById("q-type").value;
-      const amount = Number(document.getElementById("q-amount").value);
-      const note = document.getElementById("q-note").value.trim() || (type === "sale" ? "Sale" : "Expense");
-      if (!amount || amount <= 0) return;
-      state.ledger.unshift({ id: Date.now(), type, amount, note });
-      document.getElementById("q-amount").value = "";
-      document.getElementById("q-note").value = "";
-      saveState();
+    /* Hisab */
+    function addEntry(source) {
+      const isQuick = source === "quick";
+      const kind = document.getElementById(isQuick ? "q-kind" : "h-kind").value;
+      const amt = Number(document.getElementById(isQuick ? "q-amt" : "h-amt").value);
+      const desc = document.getElementById(isQuick ? "q-desc" : "h-desc").value.trim();
+
+      if (!amt || amt <= 0) return;
+
+      appData.entries.unshift({
+        id: Date.now(),
+        kind,
+        amount: amt,
+        desc: desc || (kind === "income" ? "Income" : "Expense")
+      });
+
+      document.getElementById(isQuick ? "q-amt" : "h-amt").value = "";
+      document.getElementById(isQuick ? "q-desc" : "h-desc").value = "";
+      persist();
     }
 
-    function addShopEntry() {
-      const type = document.getElementById("s-type").value;
-      const amount = Number(document.getElementById("s-amount").value);
-      const note = document.getElementById("s-note").value.trim() || (type === "sale" ? "Sale" : "Expense");
-      if (!amount || amount <= 0) return;
-      state.ledger.unshift({ id: Date.now(), type, amount, note });
-      document.getElementById("s-amount").value = "";
-      document.getElementById("s-note").value = "";
-      saveState();
+    function deleteEntry(id) {
+      appData.entries = appData.entries.filter(x => x.id !== id);
+      persist();
     }
 
+    /* Goals */
     function addGoal() {
-      const title = document.getElementById("g-title").value.trim();
-      const pct = Math.max(0, Math.min(100, Number(document.getElementById("g-pct").value) || 0));
-      if (!title) return;
-      state.goals.push({ id: Date.now(), title, pct });
-      document.getElementById("g-title").value = "";
-      document.getElementById("g-pct").value = "";
-      saveState();
+      const name = document.getElementById("g-name").value.trim();
+      const rawPct = Number(document.getElementById("g-progress").value);
+      if (!name) return;
+      const pct = Number.isFinite(rawPct) ? Math.max(0, Math.min(100, rawPct)) : 0;
+
+      appData.goals.push({ id: Date.now(), name, pct });
+      document.getElementById("g-name").value = "";
+      document.getElementById("g-progress").value = "";
+      persist();
     }
 
-    function updateGoalPct(id, pct) {
-      const g = state.goals.find(item => item.id === id);
-      if (g) {
-        g.pct = Math.max(0, Math.min(100, Number(pct) || 0));
-        saveState();
+    function setGoalProgress(id, val) {
+      const goal = appData.goals.find(g => g.id === id);
+      if (goal) {
+        goal.pct = Math.max(0, Math.min(100, Number(val) || 0));
+        persist();
       }
     }
 
-    function addTask() {
-      const time = document.getElementById("t-time").value.trim() || "09:00";
-      const title = document.getElementById("t-title").value.trim();
-      if (!title) return;
-      state.tasks.push({ id: Date.now(), time, title, done: false });
-      document.getElementById("t-time").value = "";
-      document.getElementById("t-title").value = "";
-      saveState();
+    function deleteGoal(id) {
+      appData.goals = appData.goals.filter(g => g.id !== id);
+      persist();
     }
 
-    function toggleTask(id) {
-      const t = state.tasks.find(item => item.id === id);
-      if (t) {
-        t.done = !t.done;
-        saveState();
+    /* Routine */
+    function addRoutine() {
+      const time = document.getElementById("r-time").value.trim();
+      const title = document.getElementById("r-title").value.trim();
+      if (!title) return;
+
+      appData.routine.push({ id: Date.now(), time, title, done: false });
+      document.getElementById("r-time").value = "";
+      document.getElementById("r-title").value = "";
+      persist();
+    }
+
+    function toggleRoutine(id) {
+      const item = appData.routine.find(r => r.id === id);
+      if (item) {
+        item.done = !item.done;
+        persist();
       }
     }
 
-    function saveProfile() {
-      const name = document.getElementById("p-name").value.trim();
-      const role = document.getElementById("p-role").value.trim();
-      const directive = document.getElementById("p-directive").value.trim();
-      if (name) state.profile.name = name;
-      if (role) state.profile.role = role;
-      if (directive) state.profile.directive = directive;
-      saveState();
+    function deleteRoutine(id) {
+      appData.routine = appData.routine.filter(r => r.id !== id);
+      persist();
     }
 
-    function exportData() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    /* Profile */
+    function saveProfileInfo() {
+      appData.profile.name = document.getElementById("prof-name-input").value.trim();
+      appData.profile.tag = document.getElementById("prof-tag-input").value.trim();
+      appData.profile.focus = document.getElementById("prof-focus-input").value.trim();
+      persist();
+    }
+
+    /* Backup / Restore */
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "zero7-backup.json";
+      a.download = "zero7-data.json";
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function importData(e) {
+    function restoreBackup(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const imported = JSON.parse(reader.result);
-          state = {
-            profile: { ...defaultData.profile, ...(imported.profile || {}) },
-            ledger: Array.isArray(imported.ledger) ? imported.ledger : state.ledger,
-            goals: Array.isArray(imported.goals) ? imported.goals : state.goals,
-            tasks: Array.isArray(imported.tasks) ? imported.tasks : state.tasks
+          const d = JSON.parse(reader.result);
+          appData = {
+            profile: { ...emptyState.profile, ...(d.profile || {}) },
+            entries: Array.isArray(d.entries) ? d.entries : [],
+            goals: Array.isArray(d.goals) ? d.goals : [],
+            routine: Array.isArray(d.routine) ? d.routine : []
           };
-          saveState();
+          persist();
         } catch {}
       };
       reader.readAsText(file);
     }
 
-    function updateClock() {
+    function tickClock() {
       const now = new Date();
-      document.getElementById("live-clock").textContent = now.toTimeString().slice(0, 8);
-      document.getElementById("live-date").textContent = now.toLocaleDateString("en-GB", {
+      document.getElementById("clock-time").textContent = now.toTimeString().slice(0, 8);
+      document.getElementById("clock-date").textContent = now.toLocaleDateString("en-GB", {
         weekday: "long", day: "numeric", month: "short", year: "numeric"
       });
     }
 
-    function renderAll() {
-      const sales = state.ledger.filter(x => x.type === "sale").reduce((s, x) => s + x.amount, 0);
-      const expenses = state.ledger.filter(x => x.type === "expense").reduce((s, x) => s + x.amount, 0);
-      const profit = sales - expenses;
-
-      const avgGoal = state.goals.length
-        ? Math.round(state.goals.reduce((s, g) => s + g.pct, 0) / state.goals.length)
-        : 0;
-
-      const doneTasks = state.tasks.filter(t => t.done).length;
-      const totalTasks = state.tasks.length;
-      const ttPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
-
-      document.getElementById("directive-text").textContent = state.profile.directive;
-      document.getElementById("ov-profit").textContent = "Rs. " + profit;
-      document.getElementById("ov-profit").className = "stat-val " + (profit >= 0 ? "pos" : "neg");
-      document.getElementById("ov-sales-sub").textContent = "Sales: Rs. " + sales + " · Exp: Rs. " + expenses;
-      document.getElementById("ov-goals").textContent = avgGoal + "%";
-      document.getElementById("ov-goals-sub").textContent = state.goals.length + " active goals";
-      document.getElementById("ov-tt").textContent = doneTasks + "/" + totalTasks;
-      document.getElementById("ov-habits").textContent = doneTasks + "/" + totalTasks;
-
-      // Ledger list
-      document.getElementById("ledger-list").innerHTML = state.ledger.map(item => `
-        <div class="row-item">
-          <div>
-            <div style="font-size:13px;font-weight:600;">${item.note}</div>
-            <div class="muted" style="margin-top:0;">${item.type.toUpperCase()}</div>
-          </div>
-          <div class="${item.type === "sale" ? "pos" : "neg"}" style="font-family:var(--mono);font-weight:700;">
-            ${item.type === "sale" ? "+" : "-"}Rs. ${item.amount}
-          </div>
-        </div>
-      `).join("");
-
-      // Goals list
-      document.getElementById("goals-list").innerHTML = state.goals.map(g => `
-        <div class="row-item" style="flex-direction:column;align-items:stretch;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:13px;font-weight:600;">${g.title}</span>
-            <span style="font-family:var(--mono);font-size:13px;">${g.pct}%</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${g.pct}%"></div></div>
-          <input type="range" min="0" max="100" value="${g.pct}" style="margin-top:8px;" onchange="updateGoalPct(${g.id}, this.value)" />
-        </div>
-      `).join("");
-
-      // Tasks list
-      document.getElementById("tasks-list").innerHTML = state.tasks.map(t => `
-        <div class="row-item">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" />
-            <div>
-              <div style="font-size:13px;font-weight:600;${t.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${t.title}</div>
-              <div class="muted" style="margin-top:0;font-family:var(--mono);">${t.time}</div>
-            </div>
-          </div>
-        </div>
-      `).join("");
-
-      // Profile View
-      document.getElementById("p-display-name").textContent = state.profile.name;
-      document.getElementById("p-display-role").textContent = state.profile.role;
-      document.getElementById("p-name").value = state.profile.name;
-      document.getElementById("p-role").value = state.profile.role;
-      document.getElementById("p-directive").value = state.profile.directive;
-
-      document.getElementById("prog-goals-txt").textContent = avgGoal + "%";
-      document.getElementById("prog-goals-bar").style.width = avgGoal + "%";
-      document.getElementById("prog-tt-txt").textContent = ttPct + "%";
-      document.getElementById("prog-tt-bar").style.width = ttPct + "%";
-      document.getElementById("prog-profit-txt").textContent = "Rs. " + profit;
-      document.getElementById("prog-profit-txt").className = profit >= 0 ? "pos" : "neg";
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    initLogin();
-    updateClock();
-    setInterval(updateClock, 1000);
-    renderAll();
+    function render() {
+      const income = appData.entries.filter(x => x.kind === "income").reduce((s, x) => s + x.amount, 0);
+      const expense = appData.entries.filter(x => x.kind === "expense").reduce((s, x) => s + x.amount, 0);
+      const net = income - expense;
+
+      const goalAvg = appData.goals.length
+        ? Math.round(appData.goals.reduce((s, g) => s + g.pct, 0) / appData.goals.length)
+        : 0;
+
+      const doneCount = appData.routine.filter(r => r.done).length;
+      const totalCount = appData.routine.length;
+      const routinePct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      const netEl = document.getElementById("dash-net");
+      netEl.textContent = "Rs. " + net;
+      netEl.className = "metric-val " + (net > 0 ? "pos" : net < 0 ? "neg" : "");
+
+      document.getElementById("dash-cashflow").textContent = "In: Rs. " + income + " · Out: Rs. " + expense;
+      document.getElementById("dash-goals").textContent = goalAvg + "%";
+      document.getElementById("dash-goals-count").textContent = appData.goals.length + (appData.goals.length === 1 ? " goal added" : " goals added");
+      document.getElementById("dash-routine").textContent = doneCount + " / " + totalCount;
+      document.getElementById("dash-streak").textContent = routinePct + "%";
+
+      const focusEl = document.getElementById("dash-focus");
+      focusEl.textContent = appData.profile.focus ? "Focus: " + appData.profile.focus : "";
+
+      document.getElementById("top-user-sub").textContent =
+        (appData.profile.name || appData.profile.tag || "PERSONAL WORKSPACE").toUpperCase();
+
+      // Hisab list
+      const hisabList = document.getElementById("hisab-list");
+      hisabList.innerHTML = appData.entries.length
+        ? appData.entries.map(item => `
+            <div class="list-row">
+              <div>
+                <div style="font-size:13px;font-weight:600;">${escapeHtml(item.desc)}</div>
+                <div class="sub" style="margin-top:2px;font-family:var(--mono);font-size:10px;">${item.kind.toUpperCase()}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="${item.kind === "income" ? "pos" : "neg"}" style="font-family:var(--mono);font-weight:700;">
+                  ${item.kind === "income" ? "+" : "-"}Rs. ${item.amount}
+                </span>
+                <button class="btn-danger" onclick="deleteEntry(${item.id})">Delete</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty-state">No transactions yet. Add your first entry above.</div>`;
+
+      // Goals list
+      const goalsList = document.getElementById("goals-list");
+      goalsList.innerHTML = appData.goals.length
+        ? appData.goals.map(g => `
+            <div class="list-row" style="flex-direction:column;align-items:stretch;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span style="font-size:13px;font-weight:600;">${escapeHtml(g.name)}</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="font-family:var(--mono);font-size:13px;">${g.pct}%</span>
+                  <button class="btn-danger" onclick="deleteGoal(${g.id})">Delete</button>
+                </div>
+              </div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${g.pct}%"></div></div>
+              <input type="range" min="0" max="100" value="${g.pct}" style="margin-top:8px;" onchange="setGoalProgress(${g.id}, this.value)" />
+            </div>
+          `).join("")
+        : `<div class="empty-state">No goals yet. Create a goal to track progress.</div>`;
+
+      // Routine list
+      const routineList = document.getElementById("routine-list");
+      routineList.innerHTML = appData.routine.length
+        ? appData.routine.map(r => `
+            <div class="list-row">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;">
+                <input type="checkbox" ${r.done ? "checked" : ""} onchange="toggleRoutine(${r.id})" />
+                <div>
+                  <div style="font-size:13px;font-weight:600;${r.done ? "text-decoration:line-through;opacity:0.6;" : ""}">${escapeHtml(r.title)}</div>
+                  ${r.time ? `<div class="sub" style="margin-top:2px;font-family:var(--mono);font-size:10px;">${escapeHtml(r.time)}</div>` : ""}
+                </div>
+              </label>
+              <button class="btn-danger" onclick="deleteRoutine(${r.id})">Delete</button>
+            </div>
+          `).join("")
+        : `<div class="empty-state">No routine tasks yet. Add tasks to build your day.</div>`;
+
+      // Profile
+      document.getElementById("prof-name-view").textContent = appData.profile.name || "Unnamed Operator";
+      document.getElementById("prof-tag-view").textContent = appData.profile.tag || "Add your workspace or role details";
+      document.getElementById("prof-name-input").value = appData.profile.name;
+      document.getElementById("prof-tag-input").value = appData.profile.tag;
+      document.getElementById("prof-focus-input").value = appData.profile.focus;
+
+      document.getElementById("p-goal-pct").textContent = goalAvg + "%";
+      document.getElementById("p-goal-bar").style.width = goalAvg + "%";
+      document.getElementById("p-rout-pct").textContent = routinePct + "%";
+      document.getElementById("p-rout-bar").style.width = routinePct + "%";
+
+      const pNet = document.getElementById("p-net-val");
+      pNet.textContent = "Rs. " + net;
+      pNet.className = net > 0 ? "pos" : net < 0 ? "neg" : "";
+    }
+
+    checkAuth();
+    tickClock();
+    setInterval(tickClock, 1000);
+    render();
   </script>
 </body>
 </html>
