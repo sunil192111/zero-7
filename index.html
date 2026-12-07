@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -43,104 +43,186 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--font);
-      line-height: 1.45;
       min-height: 100vh;
       padding-bottom: 84px;
-      transition: background 0.2s ease, color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Login Overlay */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #login-screen.hidden {
+      display: none;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .z7-logo {
+      width: 42px;
+      height: 42px;
+      border: 1.5px solid var(--text);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .login-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .login-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+      margin-top: 2px;
+    }
+
+    .login-label {
+      display: block;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: var(--font);
+      outline: none;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .login-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+
+    .login-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      min-height: 16px;
+      color: var(--neg);
+    }
+
+    .login-msg.ok {
+      color: var(--pos);
     }
 
     /* Header */
-    header {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: var(--bg);
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
-    }
-
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .brand {
+    .brand-wrap {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 9px;
-      letter-spacing: 2px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .header-actions {
+    .top-actions {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .icon-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      letter-spacing: 0.4px;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Navigation Tabs */
-    nav.desktop-nav {
-      max-width: 960px;
-      margin: 12px auto 0;
-      padding: 0 16px;
+    /* Tabs */
+    .tabs {
       display: flex;
-      gap: 6px;
+      gap: 8px;
+      padding: 12px 16px 4px;
       overflow-x: auto;
       scrollbar-width: none;
     }
 
-    nav.desktop-nav::-webkit-scrollbar {
+    .tabs::-webkit-scrollbar {
       display: none;
     }
 
     .tab-btn {
-      background: transparent;
+      background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -149,7 +231,6 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .tab-btn.active {
@@ -159,42 +240,30 @@
     }
 
     /* Main Container */
-    main {
-      max-width: 960px;
+    .container {
+      padding: 12px 16px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 16px;
     }
 
     .view {
       display: none;
-      animation: fadeIn 0.18s ease;
     }
 
     .view.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Grid */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 720px) {
-      .grid-4 {
-        grid-template-columns: repeat(4, 1fr);
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -206,145 +275,48 @@
       margin-bottom: 12px;
     }
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-
-    .card-title {
+    .card-label {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-    }
-
-    .stat-label {
-      font-size: 10px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .stat-value {
       font-family: var(--mono);
-      font-size: 20px;
-      font-weight: 700;
-      margin-top: 4px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
 
-    .stat-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      font-family: var(--mono);
     }
 
     .pos { color: var(--pos); }
     .neg { color: var(--neg); }
     .warn { color: var(--warn); }
 
-    /* Clock Banner */
-    .hero-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .clock-time {
-      font-family: var(--mono);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .clock-date {
-      font-size: 12px;
+    .muted {
       color: var(--muted);
-    }
-
-    .focus-box {
-      flex: 1;
-      min-width: 220px;
-    }
-
-    /* Forms & Inputs */
-    .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    input, select, textarea {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-family: var(--font);
-      font-size: 13px;
-      outline: none;
-      width: 100%;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .form-row > input,
-    .form-row > select {
-      flex: 1;
-      min-width: 110px;
-    }
-
-    .btn {
-      background: var(--accent);
-      color: var(--accent-text);
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      white-space: nowrap;
+      margin-top: 4px;
     }
 
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
     }
 
-    .btn-danger {
-      background: transparent;
-      color: var(--neg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
-      cursor: pointer;
+    .progress-fill {
+      height: 100%;
+      background: var(--pos);
+      width: 0%;
+      transition: width 0.25s ease;
     }
 
-    /* Lists */
-    .list-item {
+    .row-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -353,449 +325,296 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .list-item:last-child {
+    .row-item:last-child {
       border-bottom: none;
-      padding-bottom: 0;
     }
 
-    .item-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-title {
-      font-size: 13px;
-      font-weight: 600;
-      word-break: break-word;
-    }
-
-    .item-meta {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    /* Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0 4px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.2s ease;
-    }
-
-    input[type="range"] {
-      padding: 0;
-      height: 20px;
-      background: transparent;
-      border: none;
-      accent-color: var(--accent);
-    }
-
-    /* Stock Stepper */
-    .stepper {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .step-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Checkbox */
-    .check-row {
-      display: flex;
-      align-items: center;
+    .form-stack {
+      display: grid;
       gap: 10px;
-      cursor: pointer;
+      margin-top: 8px;
     }
 
-    .check-box {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      border: 1.5px solid var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .check-box.checked {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-
-    .done-text {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    /* Bottom Mobile Bar */
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 30;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      z-index: 40;
     }
 
-    .b-btn {
+    .nav-item {
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 2px;
       cursor: pointer;
-      padding: 4px 8px;
     }
 
-    .b-btn.active {
+    .nav-item.active {
       color: var(--text);
-    }
-
-    .b-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: transparent;
-    }
-
-    .b-btn.active .b-dot {
-      background: var(--accent);
-    }
-
-    @media (min-width: 720px) {
-      .bottom-nav { display: none; }
-      body { padding-bottom: 24px; }
-    }
-
-    .empty-msg {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 18px 0;
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <!-- Custom Z7 Geometric Monogram SVG -->
-        <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="96" height="96" rx="18" stroke="currentColor" stroke-width="4"/>
-          <path d="M22 28H64L26 72H68" stroke="currentColor" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
-          <path d="M20 50H56" stroke="currentColor" stroke-width="6"/>
-          <path d="M52 18H80L60 54" stroke="currentColor" stroke-width="6" stroke-linecap="square"/>
-        </svg>
+  <!-- Login / Lock Screen -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="z7-logo">Z7</div>
         <div>
-          <div class="brand-title">ZERO 7</div>
-          <div class="brand-sub">A New Horizon • Offline OS</div>
+          <div class="login-title">ZERO 7 LOGIN</div>
+          <div class="login-sub">LOCAL DASHBOARD ACCESS</div>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">Light</button>
-        <button class="icon-btn" onclick="exportData()">Backup</button>
-        <button class="icon-btn" onclick="document.getElementById('importFile').click()">Restore</button>
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+
+      <div id="setup-pin-box" style="display:none;">
+        <label class="login-label" for="new-pin-input">Set 4-Digit PIN (First Time)</label>
+        <input id="new-pin-input" class="input" type="password" maxlength="8" placeholder="e.g. 0707" />
+        <div class="login-actions">
+          <button class="btn btn-primary" onclick="saveInitialPin()">Save PIN & Enter</button>
+        </div>
+      </div>
+
+      <div id="enter-pin-box">
+        <label class="login-label" for="pin-input">Enter PIN</label>
+        <input id="pin-input" class="input" type="password" maxlength="8" placeholder="Enter your PIN" onkeydown="if(event.key==='Enter') unlockDashboard()" />
+        <div class="login-actions">
+          <button class="btn btn-primary" onclick="unlockDashboard()">Unlock Dashboard</button>
+        </div>
+        <div class="login-actions">
+          <button class="btn" style="flex:1" onclick="resetPinPrompt()">Reset PIN</button>
+        </div>
+      </div>
+
+      <div id="login-msg" class="login-msg"></div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="z7-logo">Z7</div>
+      <div>
+        <div style="font-weight:800;font-size:15px;letter-spacing:0.5px;">ZERO 7</div>
+        <div class="muted" style="margin-top:0;font-family:var(--mono);font-size:10px;">A NEW HORIZON · OFFLINE OS</div>
       </div>
     </div>
-
-    <nav class="desktop-nav">
-      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
-      <button class="tab-btn" data-tab="shop" onclick="switchTab('shop')">Shop & Hisab</button>
-      <button class="tab-btn" data-tab="goals" onclick="switchTab('goals')">Goals</button>
-      <button class="tab-btn" data-tab="timetable" onclick="switchTab('timetable')">Timetable</button>
-      <button class="tab-btn" data-tab="tracking" onclick="switchTab('tracking')">Tracking & Notes</button>
-    </nav>
+    <div class="top-actions">
+      <button class="btn" onclick="lockDashboard()">Lock</button>
+      <button class="btn" onclick="toggleTheme()">Light</button>
+      <button class="btn" onclick="exportData()">Backup</button>
+      <button class="btn" onclick="document.getElementById('import-file').click()">Restore</button>
+      <input id="import-file" type="file" accept=".json" style="display:none" onchange="importData(event)" />
+    </div>
   </header>
 
-  <main>
-    <!-- 1. OVERVIEW -->
+  <!-- Top Tabs -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-view="overview" onclick="switchView('overview')">Overview</button>
+    <button class="tab-btn" data-view="shop" onclick="switchView('shop')">Shop & Hisab</button>
+    <button class="tab-btn" data-view="goals" onclick="switchView('goals')">Goals</button>
+    <button class="tab-btn" data-view="timetable" onclick="switchView('timetable')">Timetable</button>
+    <button class="tab-btn" data-view="profile" onclick="switchView('profile')">Profile View</button>
+  </nav>
+
+  <main class="container">
+    <!-- OVERVIEW -->
     <section id="view-overview" class="view active">
-      <div class="card hero-banner">
-        <div>
-          <div class="clock-time" id="liveClock">00:00:00</div>
-          <div class="clock-date" id="liveDate">Loading date...</div>
-        </div>
-        <div class="focus-box">
-          <div class="card-title" style="margin-bottom:4px;">Today's Main Directive</div>
-          <input type="text" id="dailyFocusInput" placeholder="Write today's #1 mission..." oninput="saveFocus(this.value)" />
-        </div>
-      </div>
-
-      <div class="grid-4" style="margin-bottom:12px;">
-        <div class="stat-card">
-          <div class="stat-label">Net Shop Profit</div>
-          <div class="stat-value" id="ovProfit">Rs. 0</div>
-          <div class="stat-sub" id="ovSalesSub">Sales: Rs. 0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Active Goals</div>
-          <div class="stat-value" id="ovGoals">0%</div>
-          <div class="stat-sub" id="ovGoalsSub">0 goals tracked</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Timetable Done</div>
-          <div class="stat-value" id="ovSchedule">0/0</div>
-          <div class="stat-sub">Daily routine tasks</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Habit Score</div>
-          <div class="stat-value" id="ovHabits">0/0</div>
-          <div class="stat-sub">Completed today</div>
-        </div>
+      <div class="card">
+        <div class="card-label">Live Clock & Directive</div>
+        <div id="live-clock" class="stat-val">00:00:00</div>
+        <div id="live-date" class="muted"></div>
+        <div id="directive-text" style="margin-top:10px;font-size:14px;font-weight:600;"></div>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <div class="card-header">
-            <span class="card-title">Quick Shop Entry</span>
-            <button class="btn-outline" onclick="switchTab('shop')">Full Ledger →</button>
-          </div>
-          <div class="form-row">
-            <select id="qTxType">
-              <option value="sale">+ Sale (Income)</option>
-              <option value="expense">- Expense (Kharcha)</option>
-            </select>
-            <input type="number" id="qTxAmount" placeholder="Amount (Rs.)" />
-          </div>
-          <div class="form-row">
-            <input type="text" id="qTxNote" placeholder="Item / Description (e.g. Juice, Bar, Stock)" />
-            <button class="btn" onclick="quickAddTx()">Save</button>
-          </div>
+          <div class="card-label">Net Shop Profit</div>
+          <div id="ov-profit" class="stat-val pos">Rs. 0</div>
+          <div id="ov-sales-sub" class="muted">Sales: Rs. 0</div>
         </div>
-
         <div class="card">
-          <div class="card-header">
-            <span class="card-title">Today's Next Schedule</span>
-            <button class="btn-outline" onclick="switchTab('timetable')">Edit Plan →</button>
-          </div>
-          <div id="ovScheduleList"></div>
+          <div class="card-label">Active Goals</div>
+          <div id="ov-goals" class="stat-val warn">0%</div>
+          <div id="ov-goals-sub" class="muted">0 active goals</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Timetable Done</div>
+          <div id="ov-tt" class="stat-val">0/0</div>
+          <div class="muted">Daily routine tasks</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Habit Score</div>
+          <div id="ov-habits" class="stat-val">0/0</div>
+          <div class="muted">Completed today</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Quick Shop Entry</div>
+        <div class="form-stack">
+          <select id="q-type">
+            <option value="sale">+ Sale (Income)</option>
+            <option value="expense">- Expense</option>
+          </select>
+          <input id="q-amount" class="input" type="number" placeholder="Amount (Rs.)" />
+          <input id="q-note" class="input" type="text" placeholder="Item / Description (e.g. Juice, FitBite)" />
+          <button class="btn btn-primary" onclick="addQuickEntry()">Save Entry</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. SHOP & HISAB -->
+    <!-- SHOP & HISAB -->
     <section id="view-shop" class="view">
-      <div class="grid-4" style="margin-bottom:12px;">
-        <div class="stat-card">
-          <div class="stat-label">Total Sales</div>
-          <div class="stat-value pos" id="shopTotalSales">Rs. 0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Total Expenses</div>
-          <div class="stat-value neg" id="shopTotalExp">Rs. 0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Net Balance</div>
-          <div class="stat-value" id="shopNetProfit">Rs. 0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Low Stock Items</div>
-          <div class="stat-value warn" id="shopLowStock">0</div>
+      <div class="card">
+        <div class="card-label">Add Shop Entry</div>
+        <div class="form-stack">
+          <select id="s-type">
+            <option value="sale">Sale (Income)</option>
+            <option value="expense">Expense</option>
+          </select>
+          <input id="s-amount" class="input" type="number" placeholder="Amount (Rs.)" />
+          <input id="s-note" class="input" type="text" placeholder="Note / Item" />
+          <button class="btn btn-primary" onclick="addShopEntry()">Add to Ledger</button>
         </div>
       </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Cashbook / Hisab Entry</span>
-            <button class="btn-danger" onclick="clearTransactions()">Clear All</button>
-          </div>
-          <div class="form-row">
-            <select id="txType">
-              <option value="sale">+ Sale (Aamdani)</option>
-              <option value="expense">- Expense (Kharcha)</option>
-            </select>
-            <input type="number" id="txAmount" placeholder="Amount (Rs.)" />
-          </div>
-          <div class="form-row">
-            <input type="text" id="txNote" placeholder="Item name or customer/supplier note" />
-            <button class="btn" onclick="addTransaction()">Add Entry</button>
-          </div>
-          <div id="txList" style="margin-top:8px;"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Shop Stock & Inventory</span>
-          </div>
-          <div class="form-row">
-            <input type="text" id="stockName" placeholder="Product (e.g. Protein Bar, Juice)" />
-            <input type="number" id="stockQty" placeholder="Qty" style="max-width:85px;" />
-            <input type="number" id="stockPrice" placeholder="Price Rs." style="max-width:100px;" />
-            <button class="btn" onclick="addStockItem()">Add</button>
-          </div>
-          <div id="stockList" style="margin-top:8px;"></div>
-        </div>
+      <div class="card">
+        <div class="card-label">Recent Ledger</div>
+        <div id="ledger-list"></div>
       </div>
     </section>
 
-    <!-- 3. GOALS -->
+    <!-- GOALS -->
     <section id="view-goals" class="view">
       <div class="card">
-        <div class="card-header">
-          <span class="card-title">Add New Goal / Target</span>
-        </div>
-        <div class="form-row">
-          <input type="text" id="goalTitle" placeholder="Goal title (e.g. Zero 7 Daily Sale Rs. 3000)" />
-          <select id="goalCat" style="max-width:150px;">
-            <option value="Business">Business</option>
-            <option value="Fitness">Fitness</option>
-            <option value="Study">Study</option>
-            <option value="Music">Music</option>
-            <option value="Personal">Personal</option>
-          </select>
-          <input type="date" id="goalDate" style="max-width:150px;" />
-          <button class="btn" onclick="addGoal()">Create Goal</button>
+        <div class="card-label">Add Goal</div>
+        <div class="form-stack">
+          <input id="g-title" class="input" type="text" placeholder="Goal title (e.g. Run 10K under 55m)" />
+          <input id="g-pct" class="input" type="number" min="0" max="100" placeholder="Progress % (0-100)" />
+          <button class="btn btn-primary" onclick="addGoal()">Save Goal</button>
         </div>
       </div>
-
-      <div id="goalsList"></div>
+      <div class="card">
+        <div class="card-label">Goals Progress</div>
+        <div id="goals-list"></div>
+      </div>
     </section>
 
-    <!-- 4. TIMETABLE -->
+    <!-- TIMETABLE -->
     <section id="view-timetable" class="view">
       <div class="card">
-        <div class="card-header">
-          <span class="card-title">Daily Time-Block Routine</span>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-outline" onclick="loadPresetSchedule()">Load Zero 7 Preset</button>
-            <button class="btn-outline" onclick="resetScheduleChecks()">Reset Checks</button>
-          </div>
+        <div class="card-label">Add Routine Task</div>
+        <div class="form-stack">
+          <input id="t-time" class="input" type="text" placeholder="Time (e.g. 05:30)" />
+          <input id="t-title" class="input" type="text" placeholder="Task name" />
+          <button class="btn btn-primary" onclick="addTask()">Add Task</button>
         </div>
-        <div class="form-row">
-          <input type="time" id="ttTime" style="max-width:130px;" />
-          <input type="text" id="ttTask" placeholder="Activity (e.g. Morning Run, Shop Open, Study)" />
-          <select id="ttTag" style="max-width:130px;">
-            <option value="Business">Business</option>
-            <option value="Fitness">Fitness</option>
-            <option value="Study">Study</option>
-            <option value="Creative">Creative</option>
-          </select>
-          <button class="btn" onclick="addScheduleItem()">Add Block</button>
-        </div>
-        <div id="scheduleList" style="margin-top:8px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Today's Schedule</div>
+        <div id="tasks-list"></div>
       </div>
     </section>
 
-    <!-- 5. TRACKING & NOTES -->
-    <section id="view-tracking" class="view">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Daily Discipline & Habit Tracker</span>
+    <!-- PROFILE VIEW -->
+    <section id="view-profile" class="view">
+      <div class="card">
+        <div class="card-label">Operator Profile</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <div class="z7-logo" style="width:52px;height:52px;font-size:18px;">Z7</div>
+          <div>
+            <div id="p-display-name" style="font-size:18px;font-weight:700;">Sunil Bisht</div>
+            <div id="p-display-role" class="muted" style="margin-top:2px;">ZERO 7 · Dhangadhi</div>
           </div>
-          <div class="form-row">
-            <input type="text" id="habitInput" placeholder="New daily habit (e.g. 5km Run, No Sugar, Hisab)" />
-            <button class="btn" onclick="addHabit()">Add</button>
-          </div>
-          <div id="habitList" style="margin-top:8px;"></div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Zero 7 Scratchpad & Ideas</span>
-            <span class="item-meta" id="noteSavedStatus">Auto-saved</span>
+        <div class="form-stack">
+          <label class="login-label" for="p-name">Name</label>
+          <input id="p-name" class="input" type="text" placeholder="Your name" />
+
+          <label class="login-label" for="p-role">Role / Location</label>
+          <input id="p-role" class="input" type="text" placeholder="e.g. Founder · Dhangadhi" />
+
+          <label class="login-label" for="p-directive">Main Directive</label>
+          <input id="p-directive" class="input" type="text" placeholder="Your daily focus" />
+
+          <button class="btn btn-primary" onclick="saveProfile()">Update Profile</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Overall Progress Summary</div>
+
+        <div style="margin-top:10px;">
+          <div class="row-item" style="padding:4px 0;border:none;">
+            <span style="font-size:13px;">Goals Completion</span>
+            <span id="prog-goals-txt" style="font-family:var(--mono);font-size:13px;">0%</span>
           </div>
-          <textarea id="scratchpad" rows="12" placeholder="Write business ideas, shopping lists, lyrics, or daily reflections here..." oninput="saveNotes(this.value)"></textarea>
+          <div class="progress-track"><div id="prog-goals-bar" class="progress-fill"></div></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="row-item" style="padding:4px 0;border:none;">
+            <span style="font-size:13px;">Daily Timetable Completion</span>
+            <span id="prog-tt-txt" style="font-family:var(--mono);font-size:13px;">0%</span>
+          </div>
+          <div class="progress-track"><div id="prog-tt-bar" class="progress-fill"></div></div>
+        </div>
+
+        <div class="row-item" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+          <span style="font-size:13px;">Net Profit</span>
+          <span id="prog-profit-txt" class="pos" style="font-family:var(--mono);font-weight:700;">Rs. 0</span>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Mobile Bottom Navigation -->
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="b-btn active" data-tab="overview" onclick="switchTab('overview')">
-      <span>HOME</span><span class="b-dot"></span>
-    </button>
-    <button class="b-btn" data-tab="shop" onclick="switchTab('shop')">
-      <span>SHOP</span><span class="b-dot"></span>
-    </button>
-    <button class="b-btn" data-tab="goals" onclick="switchTab('goals')">
-      <span>GOALS</span><span class="b-dot"></span>
-    </button>
-    <button class="b-btn" data-tab="timetable" onclick="switchTab('timetable')">
-      <span>ROUTINE</span><span class="b-dot"></span>
-    </button>
-    <button class="b-btn" data-tab="tracking" onclick="switchTab('tracking')">
-      <span>TRACK</span><span class="b-dot"></span>
-    </button>
+    <button class="nav-item active" data-view="overview" onclick="switchView('overview')">HOME</button>
+    <button class="nav-item" data-view="shop" onclick="switchView('shop')">SHOP</button>
+    <button class="nav-item" data-view="goals" onclick="switchView('goals')">GOALS</button>
+    <button class="nav-item" data-view="timetable" onclick="switchView('timetable')">ROUTINE</button>
+    <button class="nav-item" data-view="profile" onclick="switchView('profile')">PROFILE</button>
   </nav>
 
   <script>
-    const STORAGE_KEY = 'zero7_offline_os_v1';
+    const STORAGE_KEY = "zero7_os_v1";
+    const PIN_KEY = "zero7_pin_v1";
 
-    const defaultState = {
-      theme: 'dark',
-      focus: 'Build Zero 7 daily discipline & track every rupee.',
-      transactions: [
-        { id: 1, type: 'sale', amount: 850, note: 'Morning Counter Sales', date: new Date().toLocaleDateString() },
-        { id: 2, type: 'expense', amount: 300, note: 'Raw Ingredients & Supplies', date: new Date().toLocaleDateString() }
-      ],
-      stock: [
-        { id: 1, name: 'FITBITE Protein Bar', qty: 18, price: 80 },
-        { id: 2, name: 'Fresh Juice Cup', qty: 4, price: 60 }
+    const defaultData = {
+      profile: {
+        name: "Sunil Bisht",
+        role: "ZERO 7 · Dhangadhi",
+        directive: "Build Zero 7 daily discipline & track every rupee."
+      },
+      ledger: [
+        { id: 1, type: "sale", amount: 850, note: "Morning Juice & FitBite" },
+        { id: 2, type: "expense", amount: 300, note: "Ingredients restock" }
       ],
       goals: [
-        { id: 1, title: 'Zero 7 Shop Consistent Daily Profit', category: 'Business', deadline: '2027-01-30', progress: 40 },
-        { id: 2, title: 'Sub-40 Min 10K Run Conditioning', category: 'Fitness', deadline: '2027-02-03', progress: 65 }
+        { id: 1, title: "Dharan 10K Prep & Consistency", pct: 60 },
+        { id: 2, title: "ZERO 7 Daily Sales Streak", pct: 46 }
       ],
-      schedule: [
-        { id: 1, time: '05:30', task: 'Morning Road Run & Bodyweight Workout', tag: 'Fitness', done: true },
-        { id: 2, time: '08:30', task: 'Zero 7 Shop Prep & Stock Check', tag: 'Business', done: false },
-        { id: 3, time: '14:00', task: 'Open School Study (Math / English / Nepali)', tag: 'Study', done: false },
-        { id: 4, time: '20:30', task: 'Daily Hisab Closing & Next Day Plan', tag: 'Business', done: false }
-      ],
-      habits: [
-        { id: 1, name: 'Morning Run / Workout', streak: 4, doneToday: true },
-        { id: 2, name: 'Shop Hisab Updated', streak: 6, doneToday: false },
-        { id: 3, name: '1 Hour Study / Skill Work', streak: 3, doneToday: false }
-      ],
-      notes: 'ZERO 7 — A NEW HORIZON\n• Keep daily expenses strictly recorded.\n• Restock low inventory items before evening rush.'
+      tasks: [
+        { id: 1, time: "05:30", title: "Morning Road Run & Bodyweight Workout", done: true },
+        { id: 2, time: "08:30", title: "Zero 7 Shop Prep & Stock Check", done: false },
+        { id: 3, time: "14:00", title: "Open School Study", done: false },
+        { id: 4, time: "20:30", title: "Daily Hisab Closing & Next Day Plan", done: false }
+      ]
     };
 
     let state = loadState();
@@ -803,10 +622,16 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(defaultState));
-        return { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
-      } catch (e) {
-        return JSON.parse(JSON.stringify(defaultState));
+        if (!raw) return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        return {
+          profile: { ...defaultData.profile, ...(parsed.profile || {}) },
+          ledger: Array.isArray(parsed.ledger) ? parsed.ledger : defaultData.ledger,
+          goals: Array.isArray(parsed.goals) ? parsed.goals : defaultData.goals,
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : defaultData.tasks
+        };
+      } catch {
+        return structuredClone(defaultData);
       }
     }
 
@@ -815,396 +640,262 @@
       renderAll();
     }
 
-    /* Theme */
-    function applyTheme() {
-      const isLight = state.theme === 'light';
-      document.body.classList.toggle('light-theme', isLight);
-      document.getElementById('themeBtn').textContent = isLight ? 'Dark' : 'Light';
+    /* Login / PIN */
+    function initLogin() {
+      const savedPin = localStorage.getItem(PIN_KEY);
+      const setupBox = document.getElementById("setup-pin-box");
+      const enterBox = document.getElementById("enter-pin-box");
+      const loginScreen = document.getElementById("login-screen");
+
+      if (!savedPin) {
+        setupBox.style.display = "block";
+        enterBox.style.display = "none";
+        loginScreen.classList.remove("hidden");
+      } else {
+        setupBox.style.display = "none";
+        enterBox.style.display = "block";
+        loginScreen.classList.remove("hidden");
+      }
     }
 
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      saveState();
+    function saveInitialPin() {
+      const val = document.getElementById("new-pin-input").value.trim();
+      const msg = document.getElementById("login-msg");
+      if (val.length < 4) {
+        msg.textContent = "Kam se kam 4 digits ka PIN daalein.";
+        return;
+      }
+      localStorage.setItem(PIN_KEY, val);
+      msg.className = "login-msg ok";
+      msg.textContent = "PIN set ho gaya!";
+      setTimeout(() => document.getElementById("login-screen").classList.add("hidden"), 250);
     }
 
-    /* Navigation */
-    function switchTab(tab) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + tab).classList.add('active');
-      document.querySelectorAll('[data-tab]').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+    function unlockDashboard() {
+      const entered = document.getElementById("pin-input").value.trim();
+      const saved = localStorage.getItem(PIN_KEY);
+      const msg = document.getElementById("login-msg");
+      if (entered === saved) {
+        msg.textContent = "";
+        document.getElementById("pin-input").value = "";
+        document.getElementById("login-screen").classList.add("hidden");
+      } else {
+        msg.className = "login-msg";
+        msg.textContent = "Galat PIN. Dobara try karein.";
+      }
+    }
+
+    function resetPinPrompt() {
+      localStorage.removeItem(PIN_KEY);
+      document.getElementById("login-msg").textContent = "";
+      initLogin();
+    }
+
+    function lockDashboard() {
+      initLogin();
+    }
+
+    /* Navigation & Theme */
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + viewName).classList.add("active");
+
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === viewName);
+      });
+      document.querySelectorAll(".nav-item").forEach(n => {
+        n.classList.toggle("active", n.dataset.view === viewName);
       });
     }
 
-    /* Clock */
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('liveClock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById('liveDate').textContent = now.toLocaleDateString([], { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' });
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    /* Focus & Notes */
-    function saveFocus(val) {
-      state.focus = val;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function toggleTheme() {
+      document.body.classList.toggle("light-theme");
     }
 
-    function saveNotes(val) {
-      state.notes = val;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      const el = document.getElementById('noteSavedStatus');
-      el.textContent = 'Saving...';
-      clearTimeout(window._noteTimer);
-      window._noteTimer = setTimeout(() => { el.textContent = 'Saved offline'; }, 400);
-    }
-
-    /* Shop Transactions */
-    function quickAddTx() {
-      const type = document.getElementById('qTxType').value;
-      const amount = parseFloat(document.getElementById('qTxAmount').value);
-      const note = document.getElementById('qTxNote').value.trim() || (type === 'sale' ? 'Quick Sale' : 'Quick Expense');
+    /* Actions */
+    function addQuickEntry() {
+      const type = document.getElementById("q-type").value;
+      const amount = Number(document.getElementById("q-amount").value);
+      const note = document.getElementById("q-note").value.trim() || (type === "sale" ? "Sale" : "Expense");
       if (!amount || amount <= 0) return;
-      state.transactions.unshift({ id: Date.now(), type, amount, note, date: new Date().toLocaleDateString() });
-      document.getElementById('qTxAmount').value = '';
-      document.getElementById('qTxNote').value = '';
+      state.ledger.unshift({ id: Date.now(), type, amount, note });
+      document.getElementById("q-amount").value = "";
+      document.getElementById("q-note").value = "";
       saveState();
     }
 
-    function addTransaction() {
-      const type = document.getElementById('txType').value;
-      const amount = parseFloat(document.getElementById('txAmount').value);
-      const note = document.getElementById('txNote').value.trim() || (type === 'sale' ? 'Shop Sale' : 'Shop Expense');
+    function addShopEntry() {
+      const type = document.getElementById("s-type").value;
+      const amount = Number(document.getElementById("s-amount").value);
+      const note = document.getElementById("s-note").value.trim() || (type === "sale" ? "Sale" : "Expense");
       if (!amount || amount <= 0) return;
-      state.transactions.unshift({ id: Date.now(), type, amount, note, date: new Date().toLocaleDateString() });
-      document.getElementById('txAmount').value = '';
-      document.getElementById('txNote').value = '';
+      state.ledger.unshift({ id: Date.now(), type, amount, note });
+      document.getElementById("s-amount").value = "";
+      document.getElementById("s-note").value = "";
       saveState();
     }
 
-    function deleteTransaction(id) {
-      state.transactions = state.transactions.filter(t => t.id !== id);
-      saveState();
-    }
-
-    function clearTransactions() {
-      if (confirm('Clear all shop cashbook entries?')) {
-        state.transactions = [];
-        saveState();
-      }
-    }
-
-    /* Stock */
-    function addStockItem() {
-      const name = document.getElementById('stockName').value.trim();
-      const qty = parseInt(document.getElementById('stockQty').value, 10);
-      const price = parseFloat(document.getElementById('stockPrice').value) || 0;
-      if (!name || isNaN(qty)) return;
-      state.stock.push({ id: Date.now(), name, qty, price });
-      document.getElementById('stockName').value = '';
-      document.getElementById('stockQty').value = '';
-      document.getElementById('stockPrice').value = '';
-      saveState();
-    }
-
-    function updateStockQty(id, delta) {
-      const item = state.stock.find(s => s.id === id);
-      if (!item) return;
-      item.qty = Math.max(0, item.qty + delta);
-      saveState();
-    }
-
-    function deleteStock(id) {
-      state.stock = state.stock.filter(s => s.id !== id);
-      saveState();
-    }
-
-    /* Goals */
     function addGoal() {
-      const title = document.getElementById('goalTitle').value.trim();
-      const category = document.getElementById('goalCat').value;
-      const deadline = document.getElementById('goalDate').value || 'Open';
+      const title = document.getElementById("g-title").value.trim();
+      const pct = Math.max(0, Math.min(100, Number(document.getElementById("g-pct").value) || 0));
       if (!title) return;
-      state.goals.unshift({ id: Date.now(), title, category, deadline, progress: 0 });
-      document.getElementById('goalTitle').value = '';
+      state.goals.push({ id: Date.now(), title, pct });
+      document.getElementById("g-title").value = "";
+      document.getElementById("g-pct").value = "";
       saveState();
     }
 
-    function updateGoalProgress(id, val) {
+    function updateGoalPct(id, pct) {
       const g = state.goals.find(item => item.id === id);
       if (g) {
-        g.progress = parseInt(val, 10);
+        g.pct = Math.max(0, Math.min(100, Number(pct) || 0));
         saveState();
       }
     }
 
-    function deleteGoal(id) {
-      state.goals = state.goals.filter(g => g.id !== id);
+    function addTask() {
+      const time = document.getElementById("t-time").value.trim() || "09:00";
+      const title = document.getElementById("t-title").value.trim();
+      if (!title) return;
+      state.tasks.push({ id: Date.now(), time, title, done: false });
+      document.getElementById("t-time").value = "";
+      document.getElementById("t-title").value = "";
       saveState();
     }
 
-    /* Timetable */
-    function addScheduleItem() {
-      const time = document.getElementById('ttTime').value;
-      const task = document.getElementById('ttTask').value.trim();
-      const tag = document.getElementById('ttTag').value;
-      if (!time || !task) return;
-      state.schedule.push({ id: Date.now(), time, task, tag, done: false });
-      state.schedule.sort((a, b) => a.time.localeCompare(b.time));
-      document.getElementById('ttTask').value = '';
-      saveState();
-    }
-
-    function toggleSchedule(id) {
-      const item = state.schedule.find(s => s.id === id);
-      if (item) {
-        item.done = !item.done;
+    function toggleTask(id) {
+      const t = state.tasks.find(item => item.id === id);
+      if (t) {
+        t.done = !t.done;
         saveState();
       }
     }
 
-    function deleteSchedule(id) {
-      state.schedule = state.schedule.filter(s => s.id !== id);
+    function saveProfile() {
+      const name = document.getElementById("p-name").value.trim();
+      const role = document.getElementById("p-role").value.trim();
+      const directive = document.getElementById("p-directive").value.trim();
+      if (name) state.profile.name = name;
+      if (role) state.profile.role = role;
+      if (directive) state.profile.directive = directive;
       saveState();
     }
 
-    function resetScheduleChecks() {
-      state.schedule.forEach(s => s.done = false);
-      saveState();
-    }
-
-    function loadPresetSchedule() {
-      state.schedule = [
-        { id: 101, time: '05:30', task: 'Morning Run & Conditioning', tag: 'Fitness', done: false },
-        { id: 102, time: '08:00', task: 'Zero 7 Counter Open & Prep', tag: 'Business', done: false },
-        { id: 103, time: '13:30', task: 'Open School Study Session', tag: 'Study', done: false },
-        { id: 104, time: '16:30', task: 'Evening Peak Counter Sales', tag: 'Business', done: false },
-        { id: 105, time: '20:30', task: 'Daily Hisab & Lyrics / Music', tag: 'Creative', done: false }
-      ];
-      saveState();
-    }
-
-    /* Habits */
-    function addHabit() {
-      const name = document.getElementById('habitInput').value.trim();
-      if (!name) return;
-      state.habits.push({ id: Date.now(), name, streak: 0, doneToday: false });
-      document.getElementById('habitInput').value = '';
-      saveState();
-    }
-
-    function toggleHabit(id) {
-      const h = state.habits.find(item => item.id === id);
-      if (!h) return;
-      h.doneToday = !h.doneToday;
-      h.streak = h.doneToday ? h.streak + 1 : Math.max(0, h.streak - 1);
-      saveState();
-    }
-
-    function deleteHabit(id) {
-      state.habits = state.habits.filter(h => h.id !== id);
-      saveState();
-    }
-
-    /* Backup & Restore */
     function exportData() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
-      a.download = 'zero7-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.download = "zero7-backup.json";
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function importData(event) {
-      const file = event.target.files[0];
+    function importData(e) {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          state = { ...defaultState, ...parsed };
+          const imported = JSON.parse(reader.result);
+          state = {
+            profile: { ...defaultData.profile, ...(imported.profile || {}) },
+            ledger: Array.isArray(imported.ledger) ? imported.ledger : state.ledger,
+            goals: Array.isArray(imported.goals) ? imported.goals : state.goals,
+            tasks: Array.isArray(imported.tasks) ? imported.tasks : state.tasks
+          };
           saveState();
-          alert('Backup restored successfully!');
-        } catch (err) {
-          alert('Invalid backup file.');
-        }
+        } catch {}
       };
       reader.readAsText(file);
     }
 
-    /* Escape HTML */
-    function esc(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("live-clock").textContent = now.toTimeString().slice(0, 8);
+      document.getElementById("live-date").textContent = now.toLocaleDateString("en-GB", {
+        weekday: "long", day: "numeric", month: "short", year: "numeric"
+      });
     }
 
-    /* Render All */
     function renderAll() {
-      applyTheme();
-      document.getElementById('dailyFocusInput').value = state.focus || '';
-      document.getElementById('scratchpad').value = state.notes || '';
-
-      // Financials
-      const sales = state.transactions.filter(t => t.type === 'sale').reduce((sum, t) => sum + t.amount, 0);
-      const exp = state.transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
-      const profit = sales - exp;
-      const lowStockCount = state.stock.filter(s => s.qty <= 5).length;
-
-      document.getElementById('shopTotalSales').textContent = 'Rs. ' + sales.toLocaleString();
-      document.getElementById('shopTotalExp').textContent = 'Rs. ' + exp.toLocaleString();
-      const netEl = document.getElementById('shopNetProfit');
-      netEl.textContent = 'Rs. ' + profit.toLocaleString();
-      netEl.className = 'stat-value ' + (profit >= 0 ? 'pos' : 'neg');
-      document.getElementById('shopLowStock').textContent = lowStockCount;
-
-      // Overview Stats
-      const ovProfEl = document.getElementById('ovProfit');
-      ovProfEl.textContent = 'Rs. ' + profit.toLocaleString();
-      ovProfEl.className = 'stat-value ' + (profit >= 0 ? 'pos' : 'neg');
-      document.getElementById('ovSalesSub').textContent = 'Sales: Rs. ' + sales.toLocaleString();
+      const sales = state.ledger.filter(x => x.type === "sale").reduce((s, x) => s + x.amount, 0);
+      const expenses = state.ledger.filter(x => x.type === "expense").reduce((s, x) => s + x.amount, 0);
+      const profit = sales - expenses;
 
       const avgGoal = state.goals.length
-        ? Math.round(state.goals.reduce((s, g) => s + g.progress, 0) / state.goals.length)
+        ? Math.round(state.goals.reduce((s, g) => s + g.pct, 0) / state.goals.length)
         : 0;
-      document.getElementById('ovGoals').textContent = avgGoal + '%';
-      document.getElementById('ovGoalsSub').textContent = state.goals.length + ' active goals';
 
-      const schDone = state.schedule.filter(s => s.done).length;
-      document.getElementById('ovSchedule').textContent = schDone + '/' + state.schedule.length;
+      const doneTasks = state.tasks.filter(t => t.done).length;
+      const totalTasks = state.tasks.length;
+      const ttPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
 
-      const habDone = state.habits.filter(h => h.doneToday).length;
-      document.getElementById('ovHabits').textContent = habDone + '/' + state.habits.length;
+      document.getElementById("directive-text").textContent = state.profile.directive;
+      document.getElementById("ov-profit").textContent = "Rs. " + profit;
+      document.getElementById("ov-profit").className = "stat-val " + (profit >= 0 ? "pos" : "neg");
+      document.getElementById("ov-sales-sub").textContent = "Sales: Rs. " + sales + " · Exp: Rs. " + expenses;
+      document.getElementById("ov-goals").textContent = avgGoal + "%";
+      document.getElementById("ov-goals-sub").textContent = state.goals.length + " active goals";
+      document.getElementById("ov-tt").textContent = doneTasks + "/" + totalTasks;
+      document.getElementById("ov-habits").textContent = doneTasks + "/" + totalTasks;
 
-      // Overview Schedule Preview
-      const ovSchEl = document.getElementById('ovScheduleList');
-      if (!state.schedule.length) {
-        ovSchEl.innerHTML = '<div class="empty-msg">No routine blocks yet.</div>';
-      } else {
-        ovSchEl.innerHTML = state.schedule.slice(0, 4).map(s => `
-          <div class="list-item">
-            <div class="check-row" onclick="toggleSchedule(${s.id})">
-              <div class="check-box ${s.done ? 'checked' : ''}">${s.done ? '✓' : ''}</div>
-              <div>
-                <div class="item-title ${s.done ? 'done-text' : ''}">${esc(s.time)} — ${esc(s.task)}</div>
-                <div class="item-meta">${esc(s.tag)}</div>
-              </div>
+      // Ledger list
+      document.getElementById("ledger-list").innerHTML = state.ledger.map(item => `
+        <div class="row-item">
+          <div>
+            <div style="font-size:13px;font-weight:600;">${item.note}</div>
+            <div class="muted" style="margin-top:0;">${item.type.toUpperCase()}</div>
+          </div>
+          <div class="${item.type === "sale" ? "pos" : "neg"}" style="font-family:var(--mono);font-weight:700;">
+            ${item.type === "sale" ? "+" : "-"}Rs. ${item.amount}
+          </div>
+        </div>
+      `).join("");
+
+      // Goals list
+      document.getElementById("goals-list").innerHTML = state.goals.map(g => `
+        <div class="row-item" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:600;">${g.title}</span>
+            <span style="font-family:var(--mono);font-size:13px;">${g.pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${g.pct}%"></div></div>
+          <input type="range" min="0" max="100" value="${g.pct}" style="margin-top:8px;" onchange="updateGoalPct(${g.id}, this.value)" />
+        </div>
+      `).join("");
+
+      // Tasks list
+      document.getElementById("tasks-list").innerHTML = state.tasks.map(t => `
+        <div class="row-item">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" />
+            <div>
+              <div style="font-size:13px;font-weight:600;${t.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${t.title}</div>
+              <div class="muted" style="margin-top:0;font-family:var(--mono);">${t.time}</div>
             </div>
           </div>
-        `).join('');
-      }
+        </div>
+      `).join("");
 
-      // Transactions List
-      const txEl = document.getElementById('txList');
-      if (!state.transactions.length) {
-        txEl.innerHTML = '<div class="empty-msg">No entries yet. Add your first sale or expense.</div>';
-      } else {
-        txEl.innerHTML = state.transactions.map(t => `
-          <div class="list-item">
-            <div class="item-main">
-              <div class="item-title">${esc(t.note)}</div>
-              <div class="item-meta">${esc(t.date)} • ${t.type === 'sale' ? 'Income' : 'Expense'}</div>
-            </div>
-            <div style="font-family:var(--mono); font-weight:700;" class="${t.type === 'sale' ? 'pos' : 'neg'}">
-              ${t.type === 'sale' ? '+' : '-'}Rs. ${t.amount.toLocaleString()}
-            </div>
-            <button class="btn-danger" onclick="deleteTransaction(${t.id})">✕</button>
-          </div>
-        `).join('');
-      }
+      // Profile View
+      document.getElementById("p-display-name").textContent = state.profile.name;
+      document.getElementById("p-display-role").textContent = state.profile.role;
+      document.getElementById("p-name").value = state.profile.name;
+      document.getElementById("p-role").value = state.profile.role;
+      document.getElementById("p-directive").value = state.profile.directive;
 
-      // Stock List
-      const stEl = document.getElementById('stockList');
-      if (!state.stock.length) {
-        stEl.innerHTML = '<div class="empty-msg">No inventory items added.</div>';
-      } else {
-        stEl.innerHTML = state.stock.map(s => `
-          <div class="list-item">
-            <div class="item-main">
-              <div class="item-title">
-                ${esc(s.name)}
-                ${s.qty <= 5 ? '<span class="badge warn" style="margin-left:6px;">Low</span>' : ''}
-              </div>
-              <div class="item-meta">Unit Price: Rs. ${s.price}</div>
-            </div>
-            <div class="stepper">
-              <button class="step-btn" onclick="updateStockQty(${s.id}, -1)">-</button>
-              <span style="font-family:var(--mono); min-width:26px; text-align:center; font-weight:700;">${s.qty}</span>
-              <button class="step-btn" onclick="updateStockQty(${s.id}, 1)">+</button>
-              <button class="btn-danger" onclick="deleteStock(${s.id})">✕</button>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      // Goals List
-      const glEl = document.getElementById('goalsList');
-      if (!state.goals.length) {
-        glEl.innerHTML = '<div class="card"><div class="empty-msg">No goals created yet. Add a target above.</div></div>';
-      } else {
-        glEl.innerHTML = state.goals.map(g => `
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <span class="badge">${esc(g.category)}</span>
-                <span class="item-meta" style="margin-left:8px;">Target: ${esc(g.deadline)}</span>
-              </div>
-              <button class="btn-danger" onclick="deleteGoal(${g.id})">Delete</button>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-              <div class="item-title" style="font-size:15px;">${esc(g.title)}</div>
-              <div style="font-family:var(--mono); font-weight:700;">${g.progress}%</div>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width:${g.progress}%"></div>
-            </div>
-            <input type="range" min="0" max="100" value="${g.progress}" onchange="updateGoalProgress(${g.id}, this.value)" />
-          </div>
-        `).join('');
-      }
-
-      // Timetable List
-      const scEl = document.getElementById('scheduleList');
-      if (!state.schedule.length) {
-        scEl.innerHTML = '<div class="empty-msg">Your timetable is empty.</div>';
-      } else {
-        scEl.innerHTML = state.schedule.map(s => `
-          <div class="list-item">
-            <div class="check-row" style="flex:1;" onclick="toggleSchedule(${s.id})">
-              <div class="check-box ${s.done ? 'checked' : ''}">${s.done ? '✓' : ''}</div>
-              <div>
-                <div class="item-title ${s.done ? 'done-text' : ''}">
-                  <span style="font-family:var(--mono);">${esc(s.time)}</span> • ${esc(s.task)}
-                </div>
-                <div class="item-meta">${esc(s.tag)}</div>
-              </div>
-            </div>
-            <button class="btn-danger" onclick="deleteSchedule(${s.id})">✕</button>
-          </div>
-        `).join('');
-      }
-
-      // Habits List
-      const hbEl = document.getElementById('habitList');
-      if (!state.habits.length) {
-        hbEl.innerHTML = '<div class="empty-msg">Add daily habits to track consistency.</div>';
-      } else {
-        hbEl.innerHTML = state.habits.map(h => `
-          <div class="list-item">
-            <div class="check-row" style="flex:1;" onclick="toggleHabit(${h.id})">
-              <div class="check-box ${h.doneToday ? 'checked' : ''}">${h.doneToday ? '✓' : ''}</div>
-              <div>
-                <div class="item-title ${h.doneToday ? 'done-text' : ''}">${esc(h.name)}</div>
-                <div class="item-meta">Streak: ${h.streak} day(s)</div>
-              </div>
-            </div>
-            <button class="btn-danger" onclick="deleteHabit(${h.id})">✕</button>
-          </div>
-        `).join('');
-      }
+      document.getElementById("prog-goals-txt").textContent = avgGoal + "%";
+      document.getElementById("prog-goals-bar").style.width = avgGoal + "%";
+      document.getElementById("prog-tt-txt").textContent = ttPct + "%";
+      document.getElementById("prog-tt-bar").style.width = ttPct + "%";
+      document.getElementById("prog-profit-txt").textContent = "Rs. " + profit;
+      document.getElementById("prog-profit-txt").className = profit >= 0 ? "pos" : "neg";
     }
 
+    initLogin();
+    updateClock();
+    setInterval(updateClock, 1000);
     renderAll();
   </script>
 </body>
